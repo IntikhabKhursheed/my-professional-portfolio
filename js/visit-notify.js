@@ -1,11 +1,13 @@
 (() => {
+  const PRODUCTION_HOSTS = ["intikhabkhurheed.netlify.app"];
+  const ENDPOINT = "/.netlify/functions/notify-visit";
+  const THROTTLE_MS = 6 * 60 * 60 * 1000;
+  const DWELL_TIME_MS = 60 * 1000;
+
   const userAgent = navigator.userAgent || "";
   if (navigator.webdriver || /HeadlessChrome/i.test(userAgent)) return;
 
-  const hostname = window.location.hostname.toLowerCase();
-  const isLocal = hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
-  const isNetlifyPreview = hostname.endsWith(".netlify.app") && /(?:^|\.)(?:deploy-preview-\d+|deploy-\w+|[a-z0-9-]+--[a-z0-9-]+)\./i.test(hostname);
-  if (isLocal || isNetlifyPreview) return;
+  if (!PRODUCTION_HOSTS.includes(window.location.hostname.toLowerCase())) return;
 
   let params;
   try {
@@ -17,15 +19,15 @@
     if (window.localStorage.getItem("ik_owner") === "1") return;
 
     const lastSent = Number(window.localStorage.getItem("ik_visit_notified_at") || 0);
-    if (Number.isFinite(lastSent) && Date.now() - lastSent < 6 * 60 * 60 * 1000) return;
+    if (Number.isFinite(lastSent) && Date.now() - lastSent < THROTTLE_MS) return;
   } catch {
     return;
   }
 
-  const dwellTimeMs = 8 * 1000;
   let hasWaited = false;
-  let hasInteracted = false;
+  let hasScrolled = false;
   let sent = false;
+  let lastScrollY = window.scrollY;
 
   const payload = {
     path: window.location.pathname + window.location.search,
@@ -37,7 +39,7 @@
   };
 
   const maybeSend = () => {
-    if (sent || !hasWaited || !hasInteracted) return;
+    if (sent || !hasWaited || !hasScrolled) return;
     sent = true;
 
     try {
@@ -47,36 +49,33 @@
     }
 
     try {
-      const body = JSON.stringify(payload);
+      const body = JSON.stringify({
+        ...payload,
+        path: `${window.location.pathname}#scroll-engaged`,
+      });
       if (navigator.sendBeacon) {
-        const queued = navigator.sendBeacon("/.netlify/functions/notify-visit", new Blob([body], { type: "application/json" }));
+        const queued = navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "application/json" }));
         if (queued) return;
       }
-      fetch("/.netlify/functions/notify-visit", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
+      fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
     } catch {
       // Notifications must never affect the page.
     }
   };
 
-  const onInteraction = () => {
-    hasInteracted = true;
+  const onScroll = (event) => {
+    const currentScrollY = window.scrollY;
+    const actuallyMoved = currentScrollY !== lastScrollY;
+    lastScrollY = currentScrollY;
+    if (!event.isTrusted || !actuallyMoved) return;
+    hasScrolled = true;
     maybeSend();
   };
 
-  for (const eventName of ["scroll", "pointerdown", "touchstart", "keydown"]) {
-    window.addEventListener(eventName, onInteraction, { once: true, passive: true });
-  }
-
-  let lastMousePosition;
-  window.addEventListener("mousemove", (event) => {
-    const movedByEvent = (event.movementX || 0) !== 0 || (event.movementY || 0) !== 0;
-    const movedByPosition = lastMousePosition && (event.clientX !== lastMousePosition.x || event.clientY !== lastMousePosition.y);
-    lastMousePosition = { x: event.clientX, y: event.clientY };
-    if (movedByEvent || movedByPosition) onInteraction();
-  }, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
 
   window.setTimeout(() => {
     hasWaited = true;
     maybeSend();
-  }, dwellTimeMs);
+  }, DWELL_TIME_MS);
 })();
