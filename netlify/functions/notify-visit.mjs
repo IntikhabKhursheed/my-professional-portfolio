@@ -73,9 +73,10 @@ export default async (req, context) => {
   }
 
   const geo = context.geo || {};
+  const country = clean(geo.country?.name || geo.country?.code || geo.country, 100) || "Unknown";
   const details = [
     ["Time (Asia/Karachi)", new Intl.DateTimeFormat("en-PK", { timeZone: "Asia/Karachi", dateStyle: "medium", timeStyle: "long" }).format(new Date())],
-    ["Location", [clean(geo.city, 100), clean(geo.country?.name || geo.country?.code || geo.country, 100)].filter(Boolean).join(", ") || "Unknown"],
+    ["Country (approx.)", country],
     ["Referrer", clean(data.referrer, 500) || "Direct / unavailable"],
     ["Ref", clean(data.ref, 200) || "-"],
     ["Page", clean(data.path, 500) || "Unknown"],

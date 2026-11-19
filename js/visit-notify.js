@@ -40,13 +40,21 @@
 
   const maybeSend = () => {
     if (sent || !hasWaited || !hasScrolled) return;
-    sent = true;
 
     try {
+      // Recheck at send time: multiple tabs can pass the initial page-load
+      // check, then become eligible together after the dwell timer.
+      const lastSent = Number(window.localStorage.getItem("ik_visit_notified_at") || 0);
+      if (Number.isFinite(lastSent) && Date.now() - lastSent < THROTTLE_MS) {
+        sent = true;
+        return;
+      }
       window.localStorage.setItem("ik_visit_notified_at", String(Date.now()));
     } catch {
+      sent = true;
       return;
     }
+    sent = true;
 
     try {
       const body = JSON.stringify({
