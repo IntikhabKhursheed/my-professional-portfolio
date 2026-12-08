@@ -74,9 +74,14 @@ export default async (req, context) => {
 
   const geo = context.geo || {};
   const country = clean(geo.country?.name || geo.country?.code || geo.country, 100) || "Unknown";
+  const location = [
+    clean(geo.city, 100),
+    clean(geo.subdivision?.name, 100),
+    country !== "Unknown" ? country : "",
+  ].filter(Boolean).join(", ") || "Unavailable";
   const details = [
     ["Time (Asia/Karachi)", new Intl.DateTimeFormat("en-PK", { timeZone: "Asia/Karachi", dateStyle: "medium", timeStyle: "long" }).format(new Date())],
-    ["Country (approx.)", country],
+    ["Approx. location (from IP)", location],
     ["Referrer", clean(data.referrer, 500) || "Direct / unavailable"],
     ["Ref", clean(data.ref, 200) || "-"],
     ["Page", clean(data.path, 500) || "Unknown"],
@@ -85,8 +90,8 @@ export default async (req, context) => {
     ["Timezone", clean(data.tz, 100) || "Unknown"],
     ["Screen", clean(data.screen, 50) || "Unknown"],
   ];
-  const subject = `New portfolio visitor${clean(data.ref, 200) ? ` (ref: ${clean(data.ref, 200)})` : ""}`;
-  const html = `<h2>New portfolio visitor</h2><table>${details.map(([label, value]) => `<tr><th align="left" style="padding:4px 12px 4px 0">${escapeHtml(label)}</th><td style="padding:4px 0">${escapeHtml(value)}</td></tr>`).join("")}</table>`;
+  const subject = `Portfolio visit (15s)${clean(data.ref, 200) ? ` (ref: ${clean(data.ref, 200)})` : ""}`;
+  const html = `<h2>Visitor stayed for at least 15 seconds</h2><table>${details.map(([label, value]) => `<tr><th align="left" style="padding:4px 12px 4px 0">${escapeHtml(label)}</th><td style="padding:4px 0">${escapeHtml(value)}</td></tr>`).join("")}</table><p style="color:#666;font-size:12px">Location is estimated from the visitor IP address. VPNs, proxies, mobile carriers, or inaccurate IP databases can show a different city or country.</p>`;
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
