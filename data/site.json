@@ -130,6 +130,21 @@
   "researchStatement": "I am seeking thesis-based MSc opportunities where these interests connect to reliable, secure, or intelligent systems.",
   "projects": [
     {
+      "title": "Digital Munshi — Multi-Tenant Business Management SaaS",
+      "subtitle": "Business workspaces for retail, restaurants, and accessories",
+      "description": "Small businesses need a dependable way to manage sales, inventory, customer credit, and restaurant operations while keeping each business's data separate.",
+      "problem": "Small businesses often manage sales, inventory, customer balances, and daily operations across disconnected tools.",
+      "role": "Designed and built the full-stack platform, including superadmin onboarding, tenant-scoped APIs, role-based access, subscription enforcement, point of sale, inventory, customer credit, restaurant ordering, cash handling, and reporting.",
+      "result": "Built a configurable SaaS foundation with business-type presets and English and Urdu interfaces for businesses in Pakistan.",
+      "category": "Full Stack",
+      "type": "Full Stack SaaS · In Development",
+      "icon": "crm",
+      "techTags": ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "Multi-Tenant SaaS", "RBAC", "Vitest"],
+      "status": "In Development",
+      "githubUrl": "https://github.com/IntikhabKhursheed/digital-munsh",
+      "featured": true
+    },
+    {
       "title": "DHQ Hospital Management System",
       "subtitle": "Offline-First Hospital Operations Application",
       "description": "Hospital workflows required dependable software that could operate without continuous internet access.",
