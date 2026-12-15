@@ -11,9 +11,9 @@
     "3+ Years Software Engineering",
     "Thesis-Based MSc Research Opportunities"
   ],
-  "summary": "I build production software for healthcare, SaaS, and business workflows, and explore how verification methods improve system reliability.",
+  "summary": "I build and deploy production software for real operational workflows, including the DHQ Bajaur Hospital Management System and Teth POS, actively used by retail businesses and restaurants. I also build SaaS and AI systems and explore RTL verification and formal methods.",
   "statusText": "Building dependable software. Exploring verification.",
-  "about": "I am a Full-Stack and AI Engineer with 3+ years of professional experience building applications for healthcare, SaaS, and enterprise workflows. My core stack includes React, Angular, Node.js, TypeScript, Python, MongoDB, Docker, Socket.io, JWT/RBAC, and AI APIs.\n\nI built an offline-first Hospital Management System deployed at DHQ Bajaur Government Hospital in Pakistan. The system supports 500+ daily users and gave me practical experience building software for real operational workflows.\n\nAlongside software engineering, I have developed an independent interest in RTL verification and formal methods. In an independent RTL research assignment guided by Dr. Umang Mathur, NUS School of Computing, I implemented a SystemVerilog vector dot-product accelerator, wrote SystemVerilog Assertions, reimplemented the design in Anvil HDL, and studied five documented RTL bugs from OpenTitan, iDMA, common_cells, and CVFPU.\n\nI am applying for thesis-based MSc opportunities while remaining open to full-stack, AI engineering, verification-tooling, and software-engineering roles.",
+  "about": "I am a Full-Stack and AI Engineer with 3+ years of professional experience building applications for healthcare, SaaS, and enterprise workflows. My core stack includes React, Angular, Node.js, TypeScript, Python, MongoDB, Docker, Socket.io, JWT/RBAC, and AI APIs.\n\nI built an offline-first Hospital Management System deployed at DHQ Bajaur Government Hospital in Pakistan. The system supports 500+ daily users and gave me practical experience building software for real operational workflows. I also built Teth POS, a production-deployed retail and restaurant management system actively used by multiple businesses.\n\nAlongside software engineering, I have developed an independent interest in RTL verification and formal methods. In an independent RTL research assignment guided by Dr. Umang Mathur, NUS School of Computing, I implemented a SystemVerilog vector dot-product accelerator, wrote SystemVerilog Assertions, reimplemented the design in Anvil HDL, and studied five documented RTL bugs from OpenTitan, iDMA, common_cells, and CVFPU.\n\nI am applying for thesis-based MSc opportunities while remaining open to full-stack, AI engineering, verification-tooling, and software-engineering roles.",
   "contactIntro": "Available for full-stack, AI engineering, SaaS, and verification-tooling opportunities. Also open to thesis-based MSc research conversations in dependable systems, AI, software engineering, cybersecurity, formal methods, and RTL verification.",
   "location": "Peshawar, Pakistan",
   "email": "intikhabkhursheed@gmail.com",
@@ -157,6 +157,20 @@
       "techTags": ["Electron.js", "Node.js", "MongoDB", "Offline-First", "Healthcare Systems"],
       "status": "Live Deployment",
       "githubUrl": "https://github.com/IntikhabKhursheed",
+      "featured": true
+    },
+    {
+      "title": "Teth POS – Retail & Restaurant Management System",
+      "subtitle": "Production-deployed POS for retail businesses and restaurants",
+      "description": "A production-deployed point-of-sale and operations system actively used by multiple retail businesses and restaurants.",
+      "problem": "Retail and restaurant operations need reliable tools for sales, inventory, procurement, accounting, and day-to-day reporting.",
+      "role": "Built retail and restaurant POS workflows with barcode scanning, thermal receipt printing, multi-warehouse inventory, procurement and vendor management, automated accounting and journal entries, real-time stock alerts, business analytics, and a cross-platform desktop application.",
+      "result": "Production deployment, actively used by multiple retail businesses and restaurants.",
+      "category": "Full Stack",
+      "type": "Retail & Restaurant POS",
+      "icon": "crm",
+      "techTags": ["React 18", "TypeScript", "Node.js", "Express 5", "MongoDB", "Mongoose", "Electron", "Vite", "Tailwind CSS", "Radix UI", "Recharts", "Zod"],
+      "status": "PRODUCTION DEPLOYMENT",
       "featured": true
     },
     {
